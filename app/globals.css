@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --honey-400: #fdb813;
+  --honey-500: #f7941d;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto; /* Lenis maneja el smooth scroll */
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@layer components {
+  /* Texto con degradado de miel */
+  .text-honey {
+    background-image: linear-gradient(180deg, #fdb813 0%, #f7941d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Textura de panal muy sutil de fondo */
+  .bg-honeycomb {
+    background-image: url("/assets/honeycomb-tile.svg");
+    background-size: 66px 38px;
+    background-repeat: repeat;
+  }
+
+  /* Botón principal estilo miel */
+  .btn-honey {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 font-body font-extrabold uppercase tracking-wide text-ink transition-all duration-300;
+    background-image: linear-gradient(180deg, #fdb813 0%, #f7941d 100%);
+    box-shadow: 0 10px 24px -8px rgba(247, 148, 29, 0.6);
+  }
+  .btn-honey:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px -8px rgba(247, 148, 29, 0.75);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink px-7 py-3 font-body font-extrabold uppercase tracking-wide text-ink transition-all duration-300;
+  }
+  .btn-ghost:hover {
+    @apply bg-ink text-honey-400;
+  }
+}
+
+/* Respeta usuarios que piden menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Scrollbar con tono de marca */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #fff;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #fdb813, #f7941d);
+  border-radius: 999px;
+}
