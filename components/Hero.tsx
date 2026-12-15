@@ -17,8 +17,7 @@ export function Hero() {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
       tl.from(".hero-word", { opacity: 0, y: 40, duration: 1 })
         .from(".hero-tag", { opacity: 0, y: 24, duration: 0.8 }, "-=0.5")
-        .from(".hero-cta", { opacity: 0, y: 20, duration: 0.7, stagger: 0.12 }, "-=0.4")
-        .from(".hero-bee-mobile", { opacity: 0, scale: 0.9, duration: 1 }, "-=0.9");
+        .from(".hero-cta", { opacity: 0, y: 20, duration: 0.7, stagger: 0.12 }, "-=0.4");
     },
     { scope: root }
   );
@@ -103,25 +102,9 @@ export function Hero() {
         {/* Desktop: espacio reservado — la abeja real es <FlyingBee/> (fija, vuela con el scroll) */}
         <div className="order-1 hidden md:block" aria-hidden />
 
-        {/* Móvil: abeja en flujo (el vuelo zig-zag solo aplica en desktop) */}
-        <div className="order-1 flex justify-center md:hidden">
-          <div className="hero-bee-mobile relative w-[78%] max-w-sm">
-            <div
-              className="absolute left-1/2 top-1/2 -z-10 h-[85%] w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-honey-300 blur-3xl"
-              aria-hidden
-            />
-            <div className="animate-floaty">
-              <Image
-                src="/brand/bee-mascot.png"
-                alt="Mascota abeja de Satinados Kush House"
-                width={1179}
-                height={1387}
-                className="h-auto w-full drop-shadow-[0_20px_40px_rgba(0,0,0,0.25)]"
-                priority
-              />
-            </div>
-          </div>
-        </div>
+        {/* Móvil: espacio superior reservado para la abeja voladora (fija),
+            que ahora también hace el zig-zag en celular. */}
+        <div className="order-1 h-[32vh] md:hidden" aria-hidden />
       </div>
 
       {/* indicador de scroll */}

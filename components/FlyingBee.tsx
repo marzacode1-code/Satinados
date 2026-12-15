@@ -4,12 +4,16 @@ import Image from "next/image";
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 
+type Pos = { left: string; top: string; rotation: number; scale: number };
+
 /**
- * Abeja que vuela en zig-zag de arriba hacia abajo acompañando el scroll (solo desktop):
+ * Abeja que vuela en zig-zag de arriba hacia abajo acompañando el scroll
+ * (desktop y móvil):
  *  - Hero (#inicio): a la DERECHA
  *  - La colmena (#colmena): baja en diagonal a la IZQUIERDA
  *  - Próximamente (#proximamente): vuelve en diagonal a la DERECHA
- * Es un elemento fijo (position: fixed) controlado por un timeline con scrub.
+ * Es un elemento fijo (position: fixed) con UN solo timeline con scrub, para
+ * que el recorrido sea continuo y progresivo por todo el scroll.
  */
 export function FlyingBee() {
   const ref = useRef<HTMLDivElement>(null);
@@ -18,31 +22,17 @@ export function FlyingBee() {
     () => {
       if (prefersReducedMotion()) return;
 
-      const mm = gsap.matchMedia();
-      // Solo en desktop: en móvil la abeja va en flujo dentro del hero.
-      mm.add("(min-width: 768px)", () => {
-        // Posiciones clave (left/top relativos al viewport porque es fixed)
-        const HERO = { left: "80%", top: "42%", rotation: 8, scale: 1 };
-        const COLMENA = { left: "7%", top: "54%", rotation: -12, scale: 0.5 };
-        const PROX = { left: "85%", top: "58%", rotation: 12, scale: 0.72 };
-
-        // Estado inicial (hero, derecha) + centrado por transform
-        gsap.set(ref.current, { xPercent: -50, yPercent: -50, ...HERO });
+      const build = (hero: Pos, colmena: Pos, prox: Pos) => {
+        gsap.set(ref.current, { xPercent: -50, yPercent: -50, ...hero });
         gsap.from(ref.current, { opacity: 0, duration: 1, ease: "power2.out" });
 
-        // Un SOLO recorrido continuo (mismo motor y sensación que el tramo
-        // inicio -> bienvenidos): Hero (derecha) -> La colmena (izquierda) ->
-        // Próximamente (derecha). Al ser un único scrub sobre todo el scroll,
-        // el movimiento baja parejo y progresivo de arriba a abajo, sin saltos.
-        // Las duraciones ponderan el punto medio para que la abeja quede a la
-        // izquierda justo cuando #colmena está centrado.
         const tl = gsap.timeline({
           defaults: { ease: "power1.inOut" },
           scrollTrigger: {
             trigger: "#inicio",
             start: "top top",
-            // Final exacto: scroll donde #proximamente queda centrado. Así el
-            // recorrido se reparte por TODO el scroll (progresivo, sin apuros).
+            // Final exacto: scroll donde #proximamente queda centrado, para
+            // repartir el recorrido por TODO el scroll (progresivo, sin apuros).
             end: () => {
               const el = document.querySelector("#proximamente");
               if (!el) return "+=2000";
@@ -56,10 +46,31 @@ export function FlyingBee() {
           },
         });
 
-        tl.to(ref.current, { ...COLMENA, duration: 1.05 }).to(ref.current, {
-          ...PROX,
+        tl.to(ref.current, { ...colmena, duration: 1.05 }).to(ref.current, {
+          ...prox,
           duration: 1,
         });
+      };
+
+      const mm = gsap.matchMedia();
+
+      // Desktop: recorrido amplio de borde a borde.
+      mm.add("(min-width: 768px)", () => {
+        build(
+          { left: "80%", top: "42%", rotation: 8, scale: 1 },
+          { left: "7%", top: "54%", rotation: -12, scale: 0.5 },
+          { left: "85%", top: "58%", rotation: 12, scale: 0.72 }
+        );
+      });
+
+      // Móvil: misma mecánica pero abeja más pequeña y pegada a los bordes,
+      // con posiciones verticales que esquivan los textos centrados.
+      mm.add("(max-width: 767px)", () => {
+        build(
+          { left: "58%", top: "19%", rotation: 6, scale: 0.9 },
+          { left: "15%", top: "31%", rotation: -10, scale: 0.52 },
+          { left: "84%", top: "62%", rotation: 10, scale: 0.6 }
+        );
       });
 
       return () => mm.revert();
@@ -70,7 +81,7 @@ export function FlyingBee() {
   return (
     <div
       ref={ref}
-      className="pointer-events-none fixed left-1/2 top-1/2 z-20 hidden w-[30vw] max-w-[420px] will-change-transform md:block"
+      className="pointer-events-none fixed left-1/2 top-1/2 z-20 block w-[52vw] max-w-[420px] will-change-transform md:w-[30vw]"
       aria-hidden
     >
       <div className="absolute left-1/2 top-1/2 -z-10 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-honey-300/60 blur-3xl" />
