@@ -44,14 +44,6 @@ export function Footer() {
           © {new Date().getFullYear()} Satinados Kush House. Todos los derechos
           reservados.
         </p>
-        <a
-          href="https://marzaslab.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-body text-xs font-semibold text-ink/50 transition-colors hover:text-honey-600"
-        >
-          Desarrollado por @ARZAZ · CEO marzaslab.com
-        </a>
       </div>
     </footer>
   );
