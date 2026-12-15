@@ -15,7 +15,7 @@ export function Footer() {
 
         <div className="flex items-center gap-4">
           <a
-            href="https://instagram.com/satinadoskushhouse"
+            href="https://www.instagram.com/skh.oficialhouse/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"

@@ -89,7 +89,7 @@ export function Hero() {
               <ArrowDownIcon className="h-4 w-4" />
             </a>
             <a
-              href="https://instagram.com/satinadoskushhouse"
+              href="https://www.instagram.com/skh.oficialhouse/"
               target="_blank"
               rel="noopener noreferrer"
               className="hero-cta btn-ghost"

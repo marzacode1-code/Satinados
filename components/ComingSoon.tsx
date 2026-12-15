@@ -52,7 +52,7 @@ export function ComingSoon() {
         <Reveal delay={0.15}>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <a
-              href="https://instagram.com/satinadoskushhouse"
+              href="https://www.instagram.com/skh.oficialhouse/"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-honey"

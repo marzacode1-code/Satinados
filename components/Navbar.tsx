@@ -68,7 +68,7 @@ export function Navbar() {
         </ul>
 
         <a
-          href="https://instagram.com/satinadoskushhouse"
+          href="https://www.instagram.com/skh.oficialhouse/"
           target="_blank"
           rel="noopener noreferrer"
           className="btn-honey !px-5 !py-2 text-sm"
