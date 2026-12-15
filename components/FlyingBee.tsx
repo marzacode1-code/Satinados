@@ -30,43 +30,36 @@ export function FlyingBee() {
         gsap.set(ref.current, { xPercent: -50, yPercent: -50, ...HERO });
         gsap.from(ref.current, { opacity: 0, duration: 1, ease: "power2.out" });
 
-        // Tramo 1: Hero (derecha) -> La colmena (izquierda), termina cuando
-        // #colmena queda centrado.
-        gsap.fromTo(
-          ref.current,
-          { ...HERO },
-          {
-            ...COLMENA,
-            ease: "power1.inOut",
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: "#inicio",
-              start: "top top",
-              endTrigger: "#colmena",
-              end: "center center",
-              scrub: 1,
+        // Un SOLO recorrido continuo (mismo motor y sensación que el tramo
+        // inicio -> bienvenidos): Hero (derecha) -> La colmena (izquierda) ->
+        // Próximamente (derecha). Al ser un único scrub sobre todo el scroll,
+        // el movimiento baja parejo y progresivo de arriba a abajo, sin saltos.
+        // Las duraciones ponderan el punto medio para que la abeja quede a la
+        // izquierda justo cuando #colmena está centrado.
+        const tl = gsap.timeline({
+          defaults: { ease: "power1.inOut" },
+          scrollTrigger: {
+            trigger: "#inicio",
+            start: "top top",
+            // Final exacto: scroll donde #proximamente queda centrado. Así el
+            // recorrido se reparte por TODO el scroll (progresivo, sin apuros).
+            end: () => {
+              const el = document.querySelector("#proximamente");
+              if (!el) return "+=2000";
+              const r = el.getBoundingClientRect();
+              return (
+                r.top + window.scrollY + r.height / 2 - window.innerHeight / 2
+              );
             },
-          }
-        );
+            scrub: 1.2,
+            invalidateOnRefresh: true,
+          },
+        });
 
-        // Tramo 2: La colmena (izquierda) -> Próximamente (derecha), termina
-        // cuando #proximamente queda centrado.
-        gsap.fromTo(
-          ref.current,
-          { ...COLMENA },
-          {
-            ...PROX,
-            ease: "power1.inOut",
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: "#colmena",
-              start: "center center",
-              endTrigger: "#proximamente",
-              end: "center center",
-              scrub: 1,
-            },
-          }
-        );
+        tl.to(ref.current, { ...COLMENA, duration: 1.05 }).to(ref.current, {
+          ...PROX,
+          duration: 1,
+        });
       });
 
       return () => mm.revert();
