@@ -38,7 +38,7 @@ export function ComingSoon() {
           />
         </Reveal>
         <Reveal delay={0.05}>
-          <h2 className="font-display text-5xl leading-none tracking-wide sm:text-8xl">
+          <h2 className="font-display text-[2.4rem] leading-none tracking-wide sm:text-7xl lg:text-8xl">
             <span className="text-honey">PRÓXIMAMENTE</span>
           </h2>
         </Reveal>

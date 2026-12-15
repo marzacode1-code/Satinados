@@ -9,58 +9,16 @@ import { ArrowDownIcon, InstagramIcon } from "./icons";
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);
-  const beeRef = useRef<HTMLDivElement>(null);
 
+  // Reveal de entrada del bloque principal (al cargar, no por scroll)
   useGSAP(
     () => {
-      const reduce = prefersReducedMotion();
-
-      // Reveal de entrada del bloque principal (al cargar, no por scroll)
-      if (!reduce) {
-        const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-        tl.from(".hero-word", { opacity: 0, y: 40, duration: 1 })
-          .from(".hero-tag", { opacity: 0, y: 24, duration: 0.8 }, "-=0.5")
-          .from(".hero-cta", { opacity: 0, y: 20, duration: 0.7, stagger: 0.12 }, "-=0.4")
-          .from(".hero-bee", { opacity: 0, scale: 0.9, duration: 1 }, "-=0.9");
-      }
-
-      // La abeja vuela de izquierda a derecha y baja un poco, atada al scroll (scrub).
-      // Recorrido más amplio en desktop; más corto en móvil para no desbordar.
-      const mm = gsap.matchMedia();
-      mm.add(
-        {
-          isDesktop: "(min-width: 768px)",
-          isMobile: "(max-width: 767px)",
-          isReduced: "(prefers-reduced-motion: reduce)",
-        },
-        (ctx) => {
-          const { isDesktop, isReduced } = ctx.conditions as {
-            isDesktop: boolean;
-            isMobile: boolean;
-            isReduced: boolean;
-          };
-          if (isReduced) return;
-
-          gsap.fromTo(
-            beeRef.current,
-            { xPercent: isDesktop ? -12 : -4, yPercent: 0, rotation: -4 },
-            {
-              xPercent: isDesktop ? 95 : 34,
-              yPercent: isDesktop ? 38 : 22,
-              rotation: 12,
-              ease: "none",
-              scrollTrigger: {
-                trigger: root.current,
-                start: "top top",
-                end: "bottom top",
-                scrub: true,
-              },
-            }
-          );
-        }
-      );
-
-      return () => mm.revert();
+      if (prefersReducedMotion()) return;
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.from(".hero-word", { opacity: 0, y: 40, duration: 1 })
+        .from(".hero-tag", { opacity: 0, y: 24, duration: 0.8 }, "-=0.5")
+        .from(".hero-cta", { opacity: 0, y: 20, duration: 0.7, stagger: 0.12 }, "-=0.4")
+        .from(".hero-bee-mobile", { opacity: 0, scale: 0.9, duration: 1 }, "-=0.9");
     },
     { scope: root }
   );
@@ -142,13 +100,12 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Columna abeja (vuela con el scroll) */}
-        <div className="order-1 flex justify-center md:order-2">
-          <div
-            ref={beeRef}
-            className="hero-bee relative w-[78%] max-w-sm will-change-transform md:w-full md:max-w-md"
-          >
-            {/* glow de miel detrás */}
+        {/* Desktop: espacio reservado — la abeja real es <FlyingBee/> (fija, vuela con el scroll) */}
+        <div className="order-1 hidden md:block" aria-hidden />
+
+        {/* Móvil: abeja en flujo (el vuelo zig-zag solo aplica en desktop) */}
+        <div className="order-1 flex justify-center md:hidden">
+          <div className="hero-bee-mobile relative w-[78%] max-w-sm">
             <div
               className="absolute left-1/2 top-1/2 -z-10 h-[85%] w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-honey-300 blur-3xl"
               aria-hidden
