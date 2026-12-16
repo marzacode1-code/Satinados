@@ -22,10 +22,18 @@ const config: Config = {
         coal: "#1A1A1A",
         cream: "#FDEBD0", // "kush house"
         sting: "#E8322B", // rojo acento
+        // --- Tokens del panel de administración (tema miel/negro) ---
+        bosque: "#0E0E0E", // texto/acciones principales (negro marca)
+        marfil: "#FBF8F0", // fondo cálido / texto sobre negro
+        salvia: "#E07B0E", // acento, enlaces, foco (miel oscuro)
+        linea: "#ECE7DA", // bordes
+        bruma: "#FFEFBF", // chips suaves (miel claro)
+        arena: "#F7941D", // avisos / info (naranja miel)
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
         body: ["var(--font-body)", "system-ui", "sans-serif"],
+        serif: ["var(--font-display)", "Georgia", "serif"],
       },
       keyframes: {
         floaty: {

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Anton, Poppins } from "next/font/google";
 import "./globals.css";
-import { SmoothScroll } from "@/components/SmoothScroll";
 
 const display = Anton({
   subsets: ["latin"],
@@ -37,7 +36,7 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${display.variable} ${body.variable}`}>
       <body className="bg-white font-body text-ink antialiased">
-        <SmoothScroll>{children}</SmoothScroll>
+        {children}
       </body>
     </html>
   );

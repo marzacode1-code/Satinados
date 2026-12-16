@@ -2,28 +2,42 @@
   "name": "satinados-kush-house",
   "version": "0.1.0",
   "private": true,
-  "description": "Landing (home) de Satinados Kush House. Desarrollado por @ARZAZ CEO marzaslab.com",
+  "description": "E-commerce de Satinados Kush House (SKH). Desarrollado por @ARZAZ CEO marzaslab.com",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "db:push": "drizzle-kit push",
+    "db:seed": "tsx db/seed.ts",
+    "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
     "@gsap/react": "^2.1.1",
+    "@vercel/blob": "^2.9.0",
+    "drizzle-orm": "^0.45.4",
+    "exceljs": "^4.4.0",
     "gsap": "^3.12.5",
     "lenis": "^1.1.14",
-    "next": "^14.2.35",
+    "next": "14.2.35",
+    "pdf-lib": "^1.17.1",
+    "pg": "^8.13.1",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "resend": "^6.0.0",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@types/node": "^20",
+    "@types/pg": "^8.11.10",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "autoprefixer": "^10.4.20",
+    "dotenv": "^16.4.5",
+    "drizzle-kit": "^0.31.1",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.14",
+    "tsx": "^4.19.2",
     "typescript": "^5"
   }
 }
