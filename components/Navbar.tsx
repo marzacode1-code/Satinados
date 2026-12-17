@@ -1,15 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLenis } from "lenis/react";
-import { InstagramIcon } from "./icons";
-
-const links = [
-  { label: "Inicio", id: "#inicio" },
-  { label: "La colmena", id: "#colmena" },
-  { label: "Próximamente", id: "#proximamente" },
-];
 
 export function Navbar() {
   const [solid, setSolid] = useState(false);
@@ -54,28 +48,37 @@ export function Navbar() {
         </a>
 
         <ul className="hidden items-center gap-8 md:flex">
-          {links.map((l) => (
-            <li key={l.id}>
-              <a
-                href={l.id}
-                onClick={go(l.id)}
-                className="font-body text-sm font-semibold uppercase tracking-wide text-ink/80 transition-colors hover:text-honey-600"
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
+          <li>
+            <a
+              href="#inicio"
+              onClick={go("#inicio")}
+              className="font-body text-sm font-semibold uppercase tracking-wide text-ink/80 transition-colors hover:text-honey-600"
+            >
+              Inicio
+            </a>
+          </li>
+          <li>
+            <a
+              href="#colmena"
+              onClick={go("#colmena")}
+              className="font-body text-sm font-semibold uppercase tracking-wide text-ink/80 transition-colors hover:text-honey-600"
+            >
+              La colmena
+            </a>
+          </li>
+          <li>
+            <Link
+              href="/productos"
+              className="font-body text-sm font-semibold uppercase tracking-wide text-ink/80 transition-colors hover:text-honey-600"
+            >
+              Tienda
+            </Link>
+          </li>
         </ul>
 
-        <a
-          href="https://www.instagram.com/skh.oficialhouse/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-honey !px-5 !py-2 text-sm"
-        >
-          <InstagramIcon className="h-4 w-4" />
-          Síguenos
-        </a>
+        <Link href="/productos" className="btn-honey !px-5 !py-2 text-sm">
+          Ir a la tienda →
+        </Link>
       </nav>
     </header>
   );

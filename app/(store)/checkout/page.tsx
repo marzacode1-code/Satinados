@@ -417,13 +417,23 @@ export default function CheckoutPage() {
                 </div>
               </>
             )}
-            <div className="flex items-center justify-between text-lg font-extrabold text-ink">
-              <span>Total</span>
+            <div className="flex items-center justify-between font-body text-sm text-ink/70">
+              <span>Envío</span>
+              <span className="font-semibold text-ink">Se paga al recibir</span>
+            </div>
+            <div className="flex items-center justify-between border-t border-ink/10 pt-2 text-lg font-extrabold text-ink">
+              <span>Total a pagar ahora</span>
               <span>{formatCOP(finalTotal)}</span>
             </div>
           </div>
 
-          <button type="submit" disabled={loading} className="btn-honey mt-7 w-full disabled:opacity-60">
+          <div className="mt-4 rounded-xl bg-white/70 px-4 py-3 font-body text-xs leading-relaxed text-ink/60">
+            Pagas <span className="font-semibold text-ink">solo los productos</span> en
+            línea. El valor del envío lo pagas directamente a la transportadora
+            cuando recibes tu pedido (contraentrega).
+          </div>
+
+          <button type="submit" disabled={loading} className="btn-honey mt-5 w-full disabled:opacity-60">
             {loading ? "Procesando…" : "Ir a pagar →"}
           </button>
           <p className="mt-4 text-center font-body text-xs leading-relaxed text-ink/50">

@@ -1,9 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Reveal } from "./Reveal";
 import { Parallax } from "./Parallax";
 import { InstagramIcon, WhatsappIcon } from "./icons";
+import { SITE, waLink } from "@/lib/site";
 
 export function ComingSoon() {
   return (
@@ -39,36 +41,41 @@ export function ComingSoon() {
         </Reveal>
         <Reveal delay={0.05}>
           <h2 className="font-display text-[2.4rem] leading-none tracking-wide sm:text-7xl lg:text-8xl">
-            <span className="text-honey">PRÓXIMAMENTE</span>
+            <span className="text-honey">YA ABRIMOS</span>
           </h2>
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mx-auto mt-6 max-w-xl font-body text-lg text-white/70">
-            La tienda online está casi lista. Sé el primero en enterarte:
-            síguenos y escríbenos.
+            La tienda online ya está aquí. Parafernalia y línea CBD, con envíos
+            a toda Colombia. Entra y encuentra lo tuyo.
           </p>
         </Reveal>
 
         <Reveal delay={0.15}>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <a
-              href="https://www.instagram.com/skh.oficialhouse/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-honey"
-            >
-              <InstagramIcon className="h-5 w-5" />
-              Instagram
-            </a>
-            <a
-              href="https://wa.me/573000000000"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/30 px-7 py-3 font-body font-extrabold uppercase tracking-wide text-white transition-all duration-300 hover:border-honey-400 hover:text-honey-400"
-            >
-              <WhatsappIcon className="h-5 w-5" />
-              WhatsApp
-            </a>
+          <div className="mt-10 flex flex-col items-center gap-6">
+            <Link href="/productos" className="btn-honey text-base">
+              Ver productos →
+            </Link>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <a
+                href={SITE.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/30 px-6 py-2.5 font-body text-sm font-extrabold uppercase tracking-wide text-white transition-all duration-300 hover:border-honey-400 hover:text-honey-400"
+              >
+                <InstagramIcon className="h-4 w-4" />
+                Instagram
+              </a>
+              <a
+                href={waLink("¡Hola Satinados! Quiero más información.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/30 px-6 py-2.5 font-body text-sm font-extrabold uppercase tracking-wide text-white transition-all duration-300 hover:border-honey-400 hover:text-honey-400"
+              >
+                <WhatsappIcon className="h-4 w-4" />
+                WhatsApp
+              </a>
+            </div>
           </div>
         </Reveal>
       </div>
