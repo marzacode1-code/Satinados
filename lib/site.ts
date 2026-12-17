@@ -7,7 +7,7 @@
 export const SITE = {
   name: "Satinados Kush House",
   // Número en formato internacional sin "+" ni espacios (Colombia: 57...)
-  whatsappNumber: "573000000000",
+  whatsappNumber: "573235147505",
   instagram: "https://www.instagram.com/skh.oficialhouse/",
   facebook: "",
   pqrsEmail: "satinadoskushhouse@gmail.com",

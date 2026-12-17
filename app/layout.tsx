@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Anton, Poppins } from "next/font/google";
 import "./globals.css";
+import { CartProvider } from "@/lib/cart";
+import { SITE } from "@/lib/site";
 
 const display = Anton({
   subsets: ["latin"],
@@ -16,17 +18,45 @@ const body = Poppins({
   display: "swap",
 });
 
+const TITLE = "Satinados Kush House — Smoke shop · envíos a toda Colombia";
+const DESCRIPTION =
+  "Satinados Kush House (SKH): parafernalia y línea CBD. Pipas, bongs, grinders, papeles, vaporizadores y más. Envíos a toda Colombia. Mayores de 18 años.";
+
 export const metadata: Metadata = {
-  title: "Satinados Kush House",
-  description:
-    "Satinados Kush House — la colmena. Pronto, tienda online. Síguenos.",
-  themeColor: "#FDB813",
-  openGraph: {
-    title: "Satinados Kush House",
-    description: "La colmena. Pronto, tienda online.",
-    type: "website",
+  metadataBase: new URL(SITE.baseUrl),
+  title: {
+    default: TITLE,
+    template: "%s | Satinados Kush House",
   },
+  description: DESCRIPTION,
+  applicationName: "Satinados Kush House",
+  keywords: [
+    "smoke shop Colombia",
+    "parafernalia",
+    "pipas",
+    "bongs",
+    "grinders",
+    "vaporizadores",
+    "CBD Colombia",
+    "Satinados Kush House",
+    "SKH",
+    "+18",
+  ],
+  creator: "marzaslab.com",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "es_CO",
+    url: SITE.baseUrl,
+    siteName: "Satinados Kush House",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  robots: { index: true, follow: true },
+  category: "shopping",
 };
+
+export const viewport = { themeColor: "#FDB813" };
 
 export default function RootLayout({
   children,
@@ -36,7 +66,7 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${display.variable} ${body.variable}`}>
       <body className="bg-white font-body text-ink antialiased">
-        {children}
+        <CartProvider>{children}</CartProvider>
       </body>
     </html>
   );
