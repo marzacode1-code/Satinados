@@ -8,12 +8,9 @@ type Pos = { left: string; top: string; rotation: number; scale: number };
 
 /**
  * Abeja que vuela en zig-zag de arriba hacia abajo acompañando el scroll
- * (desktop y móvil):
- *  - Hero (#inicio): a la DERECHA
- *  - La colmena (#colmena): baja en diagonal a la IZQUIERDA
- *  - Próximamente (#proximamente): vuelve en diagonal a la DERECHA
- * Es un elemento fijo (position: fixed) con UN solo timeline con scrub, para
- * que el recorrido sea continuo y progresivo por todo el scroll.
+ * (desktop y móvil). Recorre TODO el home con un único timeline + scrub,
+ * terminando centrada en la última sección (#contacto) para que el recorrido
+ * sea progresivo y continuo. Es un elemento fijo (position: fixed).
  */
 export function FlyingBee() {
   const ref = useRef<HTMLDivElement>(null);
@@ -22,8 +19,11 @@ export function FlyingBee() {
     () => {
       if (prefersReducedMotion()) return;
 
-      const build = (hero: Pos, colmena: Pos, prox: Pos) => {
-        gsap.set(ref.current, { xPercent: -50, yPercent: -50, ...hero });
+      // 4 puntos: derecha → izquierda → derecha → izquierda, repartidos por
+      // todo el scroll del home (ahora más largo: nosotros, mandamientos, faq,
+      // contacto).
+      const build = (start: Pos, p1: Pos, p2: Pos, end: Pos) => {
+        gsap.set(ref.current, { xPercent: -50, yPercent: -50, ...start });
         gsap.from(ref.current, { opacity: 0, duration: 1, ease: "power2.out" });
 
         const tl = gsap.timeline({
@@ -31,11 +31,10 @@ export function FlyingBee() {
           scrollTrigger: {
             trigger: "#inicio",
             start: "top top",
-            // Final exacto: scroll donde #proximamente queda centrado, para
-            // repartir el recorrido por TODO el scroll (progresivo, sin apuros).
+            // Final exacto: scroll donde #contacto queda centrado en pantalla.
             end: () => {
-              const el = document.querySelector("#proximamente");
-              if (!el) return "+=2000";
+              const el = document.querySelector("#contacto");
+              if (!el) return "+=3000";
               const r = el.getBoundingClientRect();
               return (
                 r.top + window.scrollY + r.height / 2 - window.innerHeight / 2
@@ -46,10 +45,9 @@ export function FlyingBee() {
           },
         });
 
-        tl.to(ref.current, { ...colmena, duration: 1.05 }).to(ref.current, {
-          ...prox,
-          duration: 1,
-        });
+        tl.to(ref.current, { ...p1, duration: 1 })
+          .to(ref.current, { ...p2, duration: 1 })
+          .to(ref.current, { ...end, duration: 1 });
       };
 
       const mm = gsap.matchMedia();
@@ -57,19 +55,21 @@ export function FlyingBee() {
       // Desktop: recorrido amplio de borde a borde.
       mm.add("(min-width: 768px)", () => {
         build(
-          { left: "80%", top: "42%", rotation: 8, scale: 1 },
-          { left: "7%", top: "54%", rotation: -12, scale: 0.5 },
-          { left: "85%", top: "58%", rotation: 12, scale: 0.72 }
+          { left: "82%", top: "42%", rotation: 8, scale: 0.95 },
+          { left: "6%", top: "52%", rotation: -12, scale: 0.5 },
+          { left: "92%", top: "54%", rotation: 12, scale: 0.58 },
+          { left: "9%", top: "54%", rotation: -10, scale: 0.56 }
         );
       });
 
-      // Móvil: misma mecánica pero abeja más pequeña y pegada a los bordes,
-      // con posiciones verticales que esquivan los textos centrados.
+      // Móvil: misma mecánica, abeja más pequeña y pegada a los bordes para
+      // esquivar los textos centrados.
       mm.add("(max-width: 767px)", () => {
         build(
-          { left: "58%", top: "19%", rotation: 6, scale: 0.9 },
-          { left: "15%", top: "31%", rotation: -10, scale: 0.52 },
-          { left: "84%", top: "62%", rotation: 10, scale: 0.6 }
+          { left: "58%", top: "18%", rotation: 6, scale: 0.9 },
+          { left: "16%", top: "34%", rotation: -10, scale: 0.5 },
+          { left: "84%", top: "50%", rotation: 10, scale: 0.56 },
+          { left: "17%", top: "60%", rotation: -8, scale: 0.52 }
         );
       });
 

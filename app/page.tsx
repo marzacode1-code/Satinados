@@ -1,23 +1,27 @@
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { AboutSection } from "@/components/AboutSection";
-import { ComingSoon } from "@/components/ComingSoon";
+import { SobreNosotros } from "@/components/SobreNosotros";
+import { Mandamientos } from "@/components/Mandamientos";
+import { FaqHome } from "@/components/FaqHome";
+import { ContactoHome } from "@/components/ContactoHome";
 import { Footer } from "@/components/Footer";
 import { FlyingBee } from "@/components/FlyingBee";
 
 // El smooth scroll (Lenis) y el parallax viven SOLO en el home.
-// El resto de páginas (catálogo, checkout, panel) usan scroll normal.
+// La tienda (catálogo, checkout, panel) usa scroll normal.
 export default function Home() {
   return (
     <SmoothScroll>
       <Navbar />
-      {/* Abeja que vuela en zig-zag con el scroll (desktop) */}
+      {/* Abeja que vuela en zig-zag con el scroll (desktop y móvil) */}
       <FlyingBee />
       <main>
         <Hero />
-        <AboutSection />
-        <ComingSoon />
+        <SobreNosotros />
+        <Mandamientos />
+        <FaqHome />
+        <ContactoHome />
       </main>
       <Footer />
     </SmoothScroll>

@@ -7,10 +7,9 @@ import { useEffect, useState } from "react";
 import { useCart } from "@/lib/cart";
 
 const LINKS = [
+  { href: "/", label: "Inicio" },
   { href: "/productos", label: "Productos" },
-  { href: "/nosotros", label: "Nosotros" },
-  { href: "/faq", label: "FAQ" },
-  { href: "/contacto", label: "Contacto" },
+  { href: "/seguimiento", label: "Seguir pedido" },
 ];
 
 export function StoreNav() {

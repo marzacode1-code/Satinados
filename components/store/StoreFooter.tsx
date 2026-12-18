@@ -46,10 +46,10 @@ export function StoreFooter() {
           </h3>
           <ul className="mt-4 space-y-2.5 font-body text-sm text-white/70">
             <li><Link href="/productos" className="hover:text-honey-400">Productos</Link></li>
-            <li><Link href="/nosotros" className="hover:text-honey-400">Nosotros</Link></li>
-            <li><Link href="/faq" className="hover:text-honey-400">Preguntas frecuentes</Link></li>
             <li><Link href="/seguimiento" className="hover:text-honey-400">Seguir mi pedido</Link></li>
-            <li><Link href="/contacto" className="hover:text-honey-400">Contacto</Link></li>
+            <li><Link href="/#nosotros" className="hover:text-honey-400">Sobre nosotros</Link></li>
+            <li><Link href="/#faq" className="hover:text-honey-400">Preguntas frecuentes</Link></li>
+            <li><Link href="/#contacto" className="hover:text-honey-400">Contacto</Link></li>
           </ul>
         </div>
 

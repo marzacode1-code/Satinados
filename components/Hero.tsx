@@ -6,6 +6,7 @@ import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { Parallax } from "./Parallax";
 import { HoneyDrip } from "./HoneyDrip";
 import { ArrowDownIcon, InstagramIcon } from "./icons";
+import { SITE } from "@/lib/site";
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -70,25 +71,25 @@ export function Hero() {
 
           <p className="hero-tag mx-auto mt-6 max-w-md font-body text-lg font-semibold text-ink/70 md:mx-0 md:text-xl">
             Bienvenido a la colmena. Actitud, cultura y buena vibra —{" "}
-            <span className="text-honey-600">pronto, tienda online.</span>
+            <span className="text-honey-600">parafernalia y línea CBD.</span>
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-start">
             <a
-              href="#proximamente"
+              href="#nosotros"
               className="hero-cta btn-honey"
               onClick={(e) => {
                 e.preventDefault();
                 document
-                  .querySelector("#proximamente")
+                  .querySelector("#nosotros")
                   ?.scrollIntoView({ behavior: "smooth" });
               }}
             >
-              Qué se viene
+              Conoce la casa
               <ArrowDownIcon className="h-4 w-4" />
             </a>
             <a
-              href="https://www.instagram.com/skh.oficialhouse/"
+              href={SITE.instagram}
               target="_blank"
               rel="noopener noreferrer"
               className="hero-cta btn-ghost"

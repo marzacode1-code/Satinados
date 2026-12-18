@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { InstagramIcon, WhatsappIcon } from "./icons";
+import { SITE, waLink } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -15,7 +16,7 @@ export function Footer() {
 
         <div className="flex items-center gap-4">
           <a
-            href="https://www.instagram.com/skh.oficialhouse/"
+            href={SITE.instagram}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"
@@ -24,7 +25,7 @@ export function Footer() {
             <InstagramIcon className="h-5 w-5" />
           </a>
           <a
-            href="https://wa.me/573000000000"
+            href={waLink("¡Hola Satinados! Quiero más información.")}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp"
