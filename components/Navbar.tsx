@@ -8,7 +8,6 @@ import { InstagramIcon } from "./icons";
 import { SITE } from "@/lib/site";
 
 const links = [
-  { label: "Inicio", id: "#inicio" },
   { label: "Sobre nosotros", id: "#nosotros" },
   { label: "Mandamientos", id: "#mandamientos" },
   { label: "FAQ", id: "#faq" },
@@ -45,15 +44,22 @@ export function Navbar() {
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
-        <a href="#inicio" onClick={go("#inicio")} className="flex items-center gap-2">
-          <Image
-            src="/brand/bee-head.png"
-            alt="Satinados Kush House"
-            width={1179}
-            height={841}
-            className="h-11 w-auto"
-            priority
-          />
+        <a
+          href="#inicio"
+          onClick={go("#inicio")}
+          aria-label="Inicio — Satinados Kush House"
+          className="group flex items-center gap-2.5"
+        >
+          <span className="flex items-center justify-center rounded-xl bg-honey-gradient px-3 py-2 shadow-[0_10px_24px_-8px_rgba(247,148,29,0.6)] transition-transform duration-300 group-hover:-translate-y-0.5">
+            <Image
+              src="/brand/bee-head.png"
+              alt=""
+              width={1179}
+              height={841}
+              className="h-8 w-auto"
+              priority
+            />
+          </span>
           <span className="hidden font-display text-xl tracking-wide text-ink sm:block">
             SATINADOS<span className="text-honey-500"> KH</span>
           </span>

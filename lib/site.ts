@@ -11,7 +11,7 @@ export const SITE = {
   instagram: "https://www.instagram.com/skh.oficialhouse/",
   facebook: "",
   pqrsEmail: "satinadoskushhouse@gmail.com",
-  location: "Buga, Valle del Cauca",
+  location: "Valle del Cauca",
   // URL pública del sitio (para enlaces en correos, SEO y OpenGraph).
   baseUrl:
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||

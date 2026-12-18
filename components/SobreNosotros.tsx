@@ -41,7 +41,7 @@ export function SobreNosotros() {
           </Reveal>
           <Reveal delay={0.12}>
             <p className="mx-auto mt-6 max-w-2xl font-body text-[17px] leading-relaxed text-ink/70">
-              Satinados Kush nació en Buga de nuestra pasión por la cultura
+              Satinados Kush nació en el Valle del Cauca de nuestra pasión por la cultura
               cannábica y las extracciones. Con el tiempo, esa pasión tomó forma
               de casa: un lugar donde podemos conversar con confianza, aprender
               de la experiencia de otros y compartir esta cultura con el cuidado,
@@ -92,7 +92,7 @@ export function SobreNosotros() {
               </h3>
               <div className="mt-3 space-y-3 font-body text-[15px] leading-relaxed text-white/75">
                 <p>
-                  Queremos consolidar en Buga una casa más amplia, organizada y
+                  Queremos consolidar en el Valle del Cauca una casa más amplia, organizada y
                   confiable para nuestra comunidad adulta: un espacio donde
                   compartir la cultura cannábica y también hablar de
                   entrenamiento, alimentación, buenos hábitos y emprendimiento.
@@ -101,7 +101,7 @@ export function SobreNosotros() {
                   apoyarse.
                 </p>
                 <p>
-                  Aspiramos a ser un referente nacido en Buga y a ganarnos un
+                  Aspiramos a ser un referente nacido en el Valle del Cauca y a ganarnos un
                   lugar en el gremio cannábico colombiano, aportando a una
                   conversación más madura dentro del sector y reduciendo el
                   estigma hacia las personas que consumen cannabis.

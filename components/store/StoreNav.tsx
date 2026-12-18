@@ -58,16 +58,16 @@ export function StoreNav() {
         <div className="flex items-center gap-3">
           <Link
             href="/carrito"
-            className="relative flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 text-ink transition-colors hover:border-honey-400"
+            className="relative flex h-11 w-11 items-center justify-center rounded-full bg-honey-gradient text-ink shadow-[0_8px_20px_-6px_rgba(247,148,29,0.75)] transition-transform hover:-translate-y-0.5"
             aria-label="Carrito"
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="9" cy="21" r="1" />
               <circle cx="20" cy="21" r="1" />
               <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
             </svg>
             {count > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-honey-gradient px-1 text-[11px] font-extrabold text-ink">
+              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1 text-[11px] font-extrabold text-honey-400">
                 {count}
               </span>
             )}
