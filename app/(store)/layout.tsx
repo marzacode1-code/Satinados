@@ -14,30 +14,43 @@ export default function StoreLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative flex min-h-screen flex-col bg-white">
-      {/* Fondo de panal (mismo estilo del home, estático, sin parallax) */}
-      <div className="pointer-events-none fixed inset-0 -z-10" aria-hidden>
-        <div className="absolute inset-0 bg-honeycomb opacity-[0.05]" />
+    <div className="relative min-h-screen bg-white">
+      {/* Fondo de panal: mismo estilo visual del home, estático (sin parallax).
+          z-0 para que quede por encima del blanco pero por debajo del contenido. */}
+      <div className="pointer-events-none fixed inset-0 z-0" aria-hidden>
+        {/* textura de panal, igual que el hero del home */}
+        <div className="absolute inset-0 bg-honeycomb opacity-[0.14]" />
+        {/* paneles (mismos clusters del home) en las zonas con espacio libre */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/assets/honeycomb-cluster.svg"
           alt=""
-          className="absolute -left-10 top-24 w-44 opacity-20 md:w-60"
+          className="absolute right-0 top-28 w-64 opacity-80 md:w-96"
           aria-hidden
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/assets/honeycomb-cluster.svg"
           alt=""
-          className="absolute -right-12 top-1/2 w-48 opacity-[0.15] md:w-64"
+          className="absolute -left-16 top-[55%] w-44 opacity-70 md:w-64"
+          aria-hidden
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/assets/honeycomb-cluster.svg"
+          alt=""
+          className="absolute -right-10 bottom-16 w-48 opacity-60 md:w-64"
           aria-hidden
         />
       </div>
 
-      <AgeGate />
-      <StoreNav />
-      <main className="flex-1">{children}</main>
-      <StoreFooter />
+      {/* Contenido por encima del fondo */}
+      <div className="relative z-10 flex min-h-screen flex-col">
+        <AgeGate />
+        <StoreNav />
+        <main className="flex-1">{children}</main>
+        <StoreFooter />
+      </div>
     </div>
   );
 }
