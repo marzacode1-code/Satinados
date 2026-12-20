@@ -6,6 +6,7 @@ import { AddToCart } from "@/components/store/AddToCart";
 import { ProductCard } from "@/components/store/ProductCard";
 import { formatCOP, effectivePrice, hasDiscount } from "@/lib/products";
 import { getProductBySlug, getRelated } from "@/lib/queries";
+import { SITE } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +17,19 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const product = await getProductBySlug(params.slug);
   if (!product) return { title: "Producto no encontrado" };
-  return { title: product.name, description: product.description };
+  const img = product.images?.[0];
+  return {
+    title: product.name,
+    description: product.description,
+    alternates: { canonical: `/productos/${product.slug}` },
+    openGraph: {
+      type: "website",
+      title: product.name,
+      description: product.description,
+      url: `${SITE.baseUrl}/productos/${product.slug}`,
+      ...(img ? { images: [img] } : {}),
+    },
+  };
 }
 
 export default async function ProductPage({
@@ -29,8 +42,37 @@ export default async function ProductPage({
 
   const related = await getRelated(product.category, product.slug);
 
+  const price = effectivePrice(product);
+  const productLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description,
+    category: product.category,
+    ...(product.images?.length ? { image: product.images } : {}),
+    brand: { "@type": "Brand", name: "Satinados Kush House" },
+    ...(typeof price === "number" && price > 0
+      ? {
+          offers: {
+            "@type": "Offer",
+            price,
+            priceCurrency: "COP",
+            availability:
+              product.stock === 0
+                ? "https://schema.org/OutOfStock"
+                : "https://schema.org/InStock",
+            url: `${SITE.baseUrl}/productos/${product.slug}`,
+          },
+        }
+      : {}),
+  };
+
   return (
     <section className="mx-auto max-w-7xl px-5 pb-24 pt-10 sm:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }}
+      />
       <Link
         href="/productos"
         className="font-body text-sm font-semibold text-ink/60 hover:text-honey-600"

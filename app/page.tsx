@@ -7,12 +7,14 @@ import { FaqHome } from "@/components/FaqHome";
 import { ContactoHome } from "@/components/ContactoHome";
 import { Footer } from "@/components/Footer";
 import { FlyingBee } from "@/components/FlyingBee";
+import { StructuredData } from "@/components/StructuredData";
 
 // El smooth scroll (Lenis) y el parallax viven SOLO en el home.
 // La tienda (catálogo, checkout, panel) usa scroll normal.
 export default function Home() {
   return (
     <SmoothScroll>
+      <StructuredData />
       <Navbar />
       {/* Abeja que vuela en zig-zag con el scroll (desktop y móvil) */}
       <FlyingBee />

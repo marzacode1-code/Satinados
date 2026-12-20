@@ -43,6 +43,7 @@ export const metadata: Metadata = {
     "+18",
   ],
   creator: "marzaslab.com",
+  authors: [{ name: "Satinados Kush House" }],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -52,8 +53,21 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
   },
-  robots: { index: true, follow: true },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
   category: "shopping",
+  other: {
+    "geo.region": "CO-VAC",
+    "geo.placename": "Valle del Cauca, Colombia",
+  },
 };
 
 export const viewport = { themeColor: "#FDB813" };
