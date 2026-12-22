@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { LegalShell } from "@/components/store/LegalShell";
-import { SITE } from "@/lib/site";
+import { SITE, LEGAL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Política de privacidad",
-  description: "Cómo Satinados Kush House trata tus datos personales.",
+  title: "Política de tratamiento de datos personales",
+  description:
+    "Política de tratamiento de datos personales (habeas data) de Satinados Kush House, conforme a la Ley 1581 de 2012.",
 };
 
 const H = ({ children }: { children: React.ReactNode }) => (
@@ -12,42 +13,107 @@ const H = ({ children }: { children: React.ReactNode }) => (
 );
 
 export default function PrivacidadPage() {
+  const responsable = LEGAL.razonSocial || SITE.name;
   return (
-    <LegalShell title="Política de privacidad" updated="diciembre de 2026">
+    <LegalShell
+      title="Política de tratamiento de datos personales"
+      updated="diciembre de 2026"
+    >
       <p>
-        En Satinados Kush House (SKH) respetamos tu privacidad. Esta política
-        explica qué datos recolectamos y cómo los usamos, conforme a la Ley 1581
-        de 2012 de Colombia sobre protección de datos personales.
+        En {SITE.name} (SKH) protegemos tu información personal. Esta política
+        describe cómo recolectamos, usamos, almacenamos y protegemos tus datos, y
+        los derechos que puedes ejercer, en cumplimiento de la Ley 1581 de 2012, el
+        Decreto 1377 de 2013 y demás normas colombianas sobre protección de datos
+        personales (habeas data).
+      </p>
+
+      <H>Responsable del tratamiento</H>
+      <p>
+        {responsable}
+        {LEGAL.nit ? `, NIT ${LEGAL.nit},` : ""} es el responsable del tratamiento
+        de tus datos personales
+        {LEGAL.ciudad ? `, con domicilio en ${LEGAL.ciudad}` : ""}.
+        {LEGAL.direccion ? ` Dirección: ${LEGAL.direccion}.` : ""} Canal de
+        atención: {SITE.pqrsEmail}.
       </p>
 
       <H>Qué datos recolectamos</H>
       <p>
-        Para procesar tus pedidos recolectamos tu nombre, número de identificación,
-        teléfono, correo electrónico y dirección de envío. No almacenamos los datos
-        de tu tarjeta: los pagos se procesan directamente a través de la pasarela
-        Wompi.
+        Para gestionar tus pedidos y atender tus solicitudes recolectamos datos de
+        identificación y contacto: nombre, número de documento, teléfono, correo
+        electrónico y dirección de envío. No recolectamos ni almacenamos los datos
+        de tu tarjeta o medio de pago: estos se procesan directamente en la pasarela
+        Wompi. No solicitamos datos sensibles, y te pedimos no enviarlos a través de
+        nuestros canales.
       </p>
 
-      <H>Para qué los usamos</H>
+      <H>Finalidades del tratamiento</H>
       <p>
-        Usamos tus datos únicamente para gestionar tu compra, coordinar el envío,
-        enviarte la confirmación y el seguimiento de tu pedido, y atender tus
-        solicitudes. No vendemos tu información a terceros.
+        Usamos tus datos para: (i) procesar, facturar y despachar tus compras; (ii)
+        coordinar el envío con las transportadoras; (iii) enviarte la confirmación y
+        el seguimiento de tu pedido; (iv) atender tus peticiones, quejas, reclamos y
+        solicitudes de garantía; y (v) cuando nos autorices de forma previa y
+        expresa, enviarte información comercial o promociones. No vendemos tu
+        información a terceros.
       </p>
 
-      <H>Con quién los compartimos</H>
+      <H>Autorización</H>
       <p>
-        Compartimos los datos estrictamente necesarios con las transportadoras
-        (para entregar tu pedido), con Wompi (para procesar el pago) y con el
-        proveedor de correos transaccionales, siempre con fines de cumplir tu
+        Al registrarte o completar una compra, y aceptar esta política, autorizas de
+        manera previa, expresa e informada el tratamiento de tus datos para las
+        finalidades aquí descritas. Puedes retirar tu autorización en cualquier
+        momento, siempre que no exista un deber legal o contractual de conservarlos.
+      </p>
+
+      <H>Con quién compartimos tus datos</H>
+      <p>
+        Compartimos únicamente los datos estrictamente necesarios con: las
+        transportadoras (para entregar tu pedido), Wompi (para procesar el pago) y
+        nuestro proveedor de correos transaccionales (para notificarte). Estos
+        terceros actúan como encargados y solo tratan los datos para cumplir con tu
         compra.
       </p>
 
-      <H>Tus derechos</H>
+      <H>Derechos del titular</H>
       <p>
-        Puedes consultar, actualizar o solicitar la supresión de tus datos
-        escribiéndonos a {SITE.pqrsEmail}. Atenderemos tu solicitud en los plazos
-        que establece la ley.
+        Como titular de los datos tienes derecho a: conocer, actualizar y rectificar
+        tus datos; solicitar prueba de la autorización otorgada; ser informado sobre
+        el uso que se les da; presentar quejas ante la Superintendencia de Industria
+        y Comercio (SIC) por infracciones a la ley; y revocar la autorización o
+        solicitar la supresión de tus datos cuando no exista un deber legal de
+        conservarlos.
+      </p>
+
+      <H>Cómo ejercer tus derechos</H>
+      <p>
+        Puedes consultar, actualizar, rectificar o solicitar la supresión de tus
+        datos, o revocar la autorización, escribiéndonos a {SITE.pqrsEmail}.
+        Atenderemos las consultas en un término máximo de diez (10) días hábiles y
+        los reclamos en un máximo de quince (15) días hábiles, conforme a la ley;
+        cuando no sea posible, te informaremos los motivos y la nueva fecha.
+      </p>
+
+      <H>Conservación y seguridad</H>
+      <p>
+        Conservamos tus datos solo durante el tiempo necesario para cumplir las
+        finalidades descritas y las obligaciones legales y contables aplicables.
+        Aplicamos medidas técnicas y administrativas razonables para protegerlos
+        frente a accesos no autorizados, pérdida o alteración.
+      </p>
+
+      <H>Cookies</H>
+      <p>
+        El sitio puede usar cookies y tecnologías similares para su funcionamiento y
+        para mejorar tu experiencia de navegación. Puedes configurar o eliminar las
+        cookies desde tu navegador; algunas funciones podrían verse afectadas si las
+        desactivas.
+      </p>
+
+      <H>Cambios en esta política</H>
+      <p>
+        Podemos actualizar esta política para ajustarla a cambios legales u
+        operativos. La versión vigente es la publicada en esta página, con su fecha
+        de última actualización.
       </p>
     </LegalShell>
   );
