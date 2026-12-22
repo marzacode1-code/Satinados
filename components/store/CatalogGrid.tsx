@@ -34,7 +34,7 @@ export function CatalogGrid({ products }: { products: Product[] }) {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Buscar producto…"
-          className="w-full max-w-sm rounded-full border border-ink/15 bg-white px-5 py-3 text-sm text-ink outline-none focus:border-honey-400"
+          className="w-full max-w-sm rounded-full border border-ink/15 bg-white px-5 py-3 text-sm font-medium text-ink outline-none placeholder:text-ink/55 focus:border-honey-400"
         />
       </div>
 
@@ -47,7 +47,7 @@ export function CatalogGrid({ products }: { products: Product[] }) {
             className={`rounded-full border px-5 py-2 text-sm font-semibold uppercase tracking-wide transition-colors ${
               active === f
                 ? "border-ink bg-ink text-honey-400"
-                : "border-ink/15 text-ink/70 hover:border-honey-400 hover:text-ink"
+                : "border-ink/15 text-ink/85 hover:border-honey-400 hover:text-ink"
             }`}
           >
             {f}
@@ -63,12 +63,12 @@ export function CatalogGrid({ products }: { products: Product[] }) {
           ))}
         </div>
       ) : (
-        <p className="mt-16 text-center font-body text-ink/50">
+        <p className="mt-16 text-center font-body text-ink/70">
           No encontramos productos con esos criterios.
         </p>
       )}
 
-      <p className="mt-10 font-body text-sm text-ink/50">
+      <p className="mt-10 font-body text-sm text-ink/70">
         {filtered.length} {filtered.length === 1 ? "producto" : "productos"}
       </p>
     </div>

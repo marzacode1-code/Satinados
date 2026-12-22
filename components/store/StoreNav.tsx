@@ -45,7 +45,7 @@ export function StoreNav() {
                 <Link
                   href={l.href}
                   className={`font-body text-sm font-semibold uppercase tracking-wide transition-colors ${
-                    active ? "text-honey-600" : "text-ink/70 hover:text-honey-600"
+                    active ? "text-honey-600" : "text-ink/85 hover:text-honey-600"
                   }`}
                 >
                   {l.label}

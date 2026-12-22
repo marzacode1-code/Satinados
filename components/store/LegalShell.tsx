@@ -12,10 +12,10 @@ export function LegalShell({
       <h1 className="font-display text-4xl tracking-wide text-ink md:text-5xl">
         {title}
       </h1>
-      <p className="mt-2 font-body text-sm text-ink/45">
+      <p className="mt-2 font-body text-sm text-ink/65">
         Última actualización: {updated}
       </p>
-      <div className="legal mt-10 space-y-6 font-body text-[15px] leading-relaxed text-ink/75">
+      <div className="legal mt-10 space-y-6 font-body text-[15px] leading-relaxed text-ink/90">
         {children}
       </div>
     </section>

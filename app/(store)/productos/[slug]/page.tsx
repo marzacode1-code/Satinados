@@ -75,7 +75,7 @@ export default async function ProductPage({
       />
       <Link
         href="/productos"
-        className="font-body text-sm font-semibold text-ink/60 hover:text-honey-600"
+        className="font-body text-sm font-semibold text-ink/80 hover:text-honey-600"
       >
         ← Volver a productos
       </Link>
@@ -94,15 +94,15 @@ export default async function ProductPage({
           <h1 className="mt-3 font-display text-4xl leading-tight tracking-wide text-ink md:text-5xl">
             {product.name}
           </h1>
-          <p className="mt-3 font-body text-lg text-ink/60">{product.tagline}</p>
+          <p className="mt-3 font-body text-lg text-ink/80">{product.tagline}</p>
 
-          <p className="mt-6 font-body text-[15px] leading-relaxed text-ink/75">
+          <p className="mt-6 font-body text-[15px] leading-relaxed text-ink/90">
             {product.description}
           </p>
 
           {product.contains.length > 0 && (
             <div className="mt-7">
-              <h2 className="font-body text-xs font-extrabold uppercase tracking-[0.2em] text-ink/50">
+              <h2 className="font-body text-xs font-extrabold uppercase tracking-[0.2em] text-ink/70">
                 Material / características
               </h2>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -124,7 +124,7 @@ export default async function ProductPage({
                 <span className="font-display text-3xl tracking-wide text-ink">
                   {formatCOP(effectivePrice(product))}
                 </span>
-                <span className="text-lg text-ink/40 line-through">
+                <span className="text-lg text-ink/60 line-through">
                   {formatCOP(product.price)}
                 </span>
                 <span className="rounded-full bg-honey-gradient px-2.5 py-0.5 text-sm font-extrabold text-ink">
@@ -142,7 +142,7 @@ export default async function ProductPage({
             <AddToCart product={product} />
           </div>
 
-          <p className="mt-5 font-body text-xs text-ink/50">
+          <p className="mt-5 font-body text-xs text-ink/70">
             Producto para mayores de 18 años. Consumo responsable.
           </p>
         </div>

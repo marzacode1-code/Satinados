@@ -35,7 +35,7 @@ export default async function SeguimientoPedido({
           <h1 className="font-display text-2xl tracking-wide text-ink">
             No encontramos ese pedido
           </h1>
-          <p className="mt-2 font-body text-sm text-ink/60">
+          <p className="mt-2 font-body text-sm text-ink/80">
             Revisa que el número de referencia sea correcto. Si acabas de comprar,
             puede tardar unos minutos en aparecer.
           </p>
@@ -79,12 +79,12 @@ export default async function SeguimientoPedido({
       <div className="rounded-2xl border border-ink/10 bg-white p-7">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="font-body text-xs uppercase tracking-wide text-ink/40">Referencia</p>
+            <p className="font-body text-xs uppercase tracking-wide text-ink/60">Referencia</p>
             <p className="font-semibold text-ink">{order.reference}</p>
           </div>
           <div className="text-right">
-            <p className="font-body text-xs uppercase tracking-wide text-ink/40">Fecha</p>
-            <p className="font-body text-sm text-ink/70">{fecha}</p>
+            <p className="font-body text-xs uppercase tracking-wide text-ink/60">Fecha</p>
+            <p className="font-body text-sm text-ink/85">{fecha}</p>
           </div>
         </div>
 
@@ -98,14 +98,14 @@ export default async function SeguimientoPedido({
         ) : (
           <>
             {pagoProblema && (
-              <div className="mt-6 rounded-xl border border-honey-400/40 bg-honey-50 p-4 text-center font-body text-sm text-ink/70">
+              <div className="mt-6 rounded-xl border border-honey-400/40 bg-honey-50 p-4 text-center font-body text-sm text-ink/85">
                 Tuvimos un problema con el pago de este pedido. Escríbenos por
                 WhatsApp para ayudarte a completarlo.
               </div>
             )}
 
             {!paid && !pagoProblema && (
-              <div className="mt-6 rounded-xl border border-honey-400/30 bg-honey-50 p-4 text-center font-body text-sm text-ink/70">
+              <div className="mt-6 rounded-xl border border-honey-400/30 bg-honey-50 p-4 text-center font-body text-sm text-ink/85">
                 Estamos confirmando tu pago. En cuanto se confirme, verás aquí el
                 avance de tu pedido.
               </div>
@@ -146,7 +146,7 @@ export default async function SeguimientoPedido({
                           </span>
                         )}
                       </p>
-                      <p className={`mt-0.5 font-body text-xs ${done || active ? "text-ink/55" : "text-ink/30"}`}>
+                      <p className={`mt-0.5 font-body text-xs ${done || active ? "text-ink/75" : "text-ink/30"}`}>
                         {paso.desc}
                       </p>
                     </div>
@@ -162,7 +162,7 @@ export default async function SeguimientoPedido({
         <h2 className="font-display text-lg tracking-wide text-ink">Tu pedido</h2>
         <div className="mt-4 space-y-2">
           {items.map((it) => (
-            <div key={it.id} className="flex justify-between font-body text-sm text-ink/75">
+            <div key={it.id} className="flex justify-between font-body text-sm text-ink/90">
               <span>{it.quantity} × {it.productName}</span>
               <span>{formatCOP(it.unitPrice * it.quantity)}</span>
             </div>
@@ -172,13 +172,13 @@ export default async function SeguimientoPedido({
           <span>Total</span>
           <span>{formatCOP(order.total)}</span>
         </div>
-        <p className="mt-4 font-body text-xs text-ink/45">
+        <p className="mt-4 font-body text-xs text-ink/65">
           Envío a {order.city}, {order.department}
           {order.carrier ? ` · ${order.carrier}` : ""}.
         </p>
       </div>
 
-      <p className="mt-8 text-center font-body text-xs text-ink/40">
+      <p className="mt-8 text-center font-body text-xs text-ink/60">
         ¿Dudas con tu pedido?{" "}
         <a href={waLink("Hola, quiero consultar por mi pedido")} className="font-semibold text-honey-600 hover:text-ink">
           Escríbenos por WhatsApp

@@ -15,7 +15,7 @@ export function AddToCart({ product }: { product: Product }) {
     return (
       <button
         disabled
-        className="inline-flex w-full cursor-not-allowed items-center justify-center rounded-full bg-ink/10 px-7 py-4 text-sm font-extrabold uppercase tracking-wide text-ink/40 sm:w-auto"
+        className="inline-flex w-full cursor-not-allowed items-center justify-center rounded-full bg-ink/10 px-7 py-4 text-sm font-extrabold uppercase tracking-wide text-ink/60 sm:w-auto"
       >
         Agotado
       </button>

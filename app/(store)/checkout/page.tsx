@@ -93,7 +93,7 @@ function Field({
 }) {
   return (
     <label className={`block ${className}`}>
-      <span className="font-body text-sm font-semibold text-ink/70">{label}</span>
+      <span className="font-body text-sm font-semibold text-ink/85">{label}</span>
       <input
         type={type}
         required
@@ -288,7 +288,7 @@ export default function CheckoutPage() {
     <section className="mx-auto max-w-5xl px-5 pb-28 pt-14 sm:px-8">
       <Link
         href="/carrito"
-        className="font-body text-sm font-semibold text-ink/60 hover:text-honey-600"
+        className="font-body text-sm font-semibold text-ink/80 hover:text-honey-600"
       >
         ← Volver al carrito
       </Link>
@@ -315,7 +315,7 @@ export default function CheckoutPage() {
             <h2 className="font-body text-sm font-extrabold uppercase tracking-[0.2em] text-honey-600">
               Transportadora de preferencia
             </h2>
-            <p className="mt-1.5 font-body text-sm text-ink/55">
+            <p className="mt-1.5 font-body text-sm text-ink/75">
               Elige con cuál transportadora quieres recibir tu pedido.
             </p>
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -330,7 +330,7 @@ export default function CheckoutPage() {
                     className={`rounded-xl border px-4 py-3.5 text-sm font-semibold transition-all ${
                       selected
                         ? "border-honey-400 bg-honey-50 text-ink ring-1 ring-honey-400"
-                        : "border-ink/15 bg-white text-ink/70 hover:border-honey-400/60"
+                        : "border-ink/15 bg-white text-ink/85 hover:border-honey-400/60"
                     }`}
                   >
                     {t}
@@ -353,9 +353,9 @@ export default function CheckoutPage() {
           <h2 className="font-display text-2xl tracking-wide text-ink">Tu pedido</h2>
           <div className="mt-5 space-y-3 border-b border-ink/10 pb-5">
             {items.map((i) => (
-              <div key={i.slug} className="flex justify-between font-body text-sm text-ink/75">
+              <div key={i.slug} className="flex justify-between font-body text-sm text-ink/90">
                 <span>
-                  {i.name} <span className="text-ink/45">× {i.quantity}</span>
+                  {i.name} <span className="text-ink/65">× {i.quantity}</span>
                 </span>
                 <span>{formatCOP(i.price * i.quantity)}</span>
               </div>
@@ -368,7 +368,7 @@ export default function CheckoutPage() {
                 <span className="font-semibold text-ink">
                   Cupón <span className="text-honey-600">{applied.code}</span> aplicado
                 </span>
-                <button type="button" onClick={removeCoupon} className="text-xs text-ink/50 hover:text-ink">
+                <button type="button" onClick={removeCoupon} className="text-xs text-ink/70 hover:text-ink">
                   Quitar
                 </button>
               </div>
@@ -397,7 +397,7 @@ export default function CheckoutPage() {
               <button
                 type="button"
                 onClick={() => setShowCoupon(true)}
-                className="font-body text-sm text-ink/45 transition-colors hover:text-ink"
+                className="font-body text-sm text-ink/65 transition-colors hover:text-ink"
               >
                 ¿Tienes un cupón de descuento?
               </button>
@@ -407,7 +407,7 @@ export default function CheckoutPage() {
           <div className="mt-5 space-y-2">
             {applied && (
               <>
-                <div className="flex items-center justify-between font-body text-sm text-ink/70">
+                <div className="flex items-center justify-between font-body text-sm text-ink/85">
                   <span>Subtotal</span>
                   <span>{formatCOP(total)}</span>
                 </div>
@@ -417,7 +417,7 @@ export default function CheckoutPage() {
                 </div>
               </>
             )}
-            <div className="flex items-center justify-between font-body text-sm text-ink/70">
+            <div className="flex items-center justify-between font-body text-sm text-ink/85">
               <span>Envío</span>
               <span className="font-semibold text-ink">Se paga al recibir</span>
             </div>
@@ -427,7 +427,7 @@ export default function CheckoutPage() {
             </div>
           </div>
 
-          <div className="mt-4 rounded-xl bg-white/70 px-4 py-3 font-body text-xs leading-relaxed text-ink/60">
+          <div className="mt-4 rounded-xl bg-white/70 px-4 py-3 font-body text-xs leading-relaxed text-ink/80">
             Pagas <span className="font-semibold text-ink">solo los productos</span> en
             línea. El valor del envío lo pagas directamente a la transportadora
             cuando recibes tu pedido (contraentrega).
@@ -436,7 +436,7 @@ export default function CheckoutPage() {
           <button type="submit" disabled={loading} className="btn-honey mt-5 w-full disabled:opacity-60">
             {loading ? "Procesando…" : "Ir a pagar →"}
           </button>
-          <p className="mt-4 text-center font-body text-xs leading-relaxed text-ink/50">
+          <p className="mt-4 text-center font-body text-xs leading-relaxed text-ink/70">
             Pago seguro con Wompi: tarjeta, PSE, Nequi y más. Recibirás la
             confirmación por correo.
           </p>

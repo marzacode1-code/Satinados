@@ -13,7 +13,7 @@ export default function CarritoPage() {
         <h1 className="font-display text-4xl tracking-wide text-ink">
           Tu carrito está vacío
         </h1>
-        <p className="mt-4 font-body text-ink/60">
+        <p className="mt-4 font-body text-ink/80">
           Explora el catálogo de Satinados y encuentra lo tuyo.
         </p>
         <Link href="/productos" className="btn-honey mt-8">
@@ -37,7 +37,7 @@ export default function CarritoPage() {
                 <h2 className="font-display text-lg tracking-wide text-ink">
                   {item.name}
                 </h2>
-                <p className="mt-1 font-body text-sm text-ink/55">
+                <p className="mt-1 font-body text-sm text-ink/75">
                   {formatCOP(item.price)} c/u
                 </p>
               </div>
@@ -68,7 +68,7 @@ export default function CarritoPage() {
 
               <button
                 onClick={() => remove(item.slug)}
-                className="text-ink/40 transition-colors hover:text-honey-600"
+                className="text-ink/60 transition-colors hover:text-honey-600"
                 aria-label={`Quitar ${item.name}`}
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
@@ -80,7 +80,7 @@ export default function CarritoPage() {
 
           <button
             onClick={clear}
-            className="py-4 font-body text-sm text-ink/50 hover:text-ink"
+            className="py-4 font-body text-sm text-ink/70 hover:text-ink"
           >
             Vaciar carrito
           </button>
@@ -88,7 +88,7 @@ export default function CarritoPage() {
 
         <div className="h-fit rounded-3xl bg-honey-50 p-7">
           <h2 className="font-display text-2xl tracking-wide text-ink">Resumen</h2>
-          <div className="mt-6 flex items-center justify-between border-b border-ink/10 pb-5 font-body text-ink/70">
+          <div className="mt-6 flex items-center justify-between border-b border-ink/10 pb-5 font-body text-ink/85">
             <span>Productos ({count})</span>
             <span>{formatCOP(total)}</span>
           </div>
@@ -96,14 +96,14 @@ export default function CarritoPage() {
             <span>Total</span>
             <span>{formatCOP(total)}</span>
           </div>
-          <p className="mt-2 font-body text-xs text-ink/50">
+          <p className="mt-2 font-body text-xs text-ink/70">
             Eliges tu transportadora en el siguiente paso.
           </p>
 
           <Link href="/checkout" className="btn-honey mt-7 w-full">
             Finalizar compra →
           </Link>
-          <p className="mt-4 text-center font-body text-xs text-ink/45">
+          <p className="mt-4 text-center font-body text-xs text-ink/65">
             Pago en línea con tarjeta, PSE y Nequi (vía Wompi).
           </p>
         </div>

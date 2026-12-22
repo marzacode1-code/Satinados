@@ -120,7 +120,7 @@ function Centered({
       <h1 className="mt-5 font-display text-4xl tracking-wide text-ink md:text-5xl">
         {title}
       </h1>
-      {subtitle && <p className="mt-4 max-w-md font-body text-ink/65">{subtitle}</p>}
+      {subtitle && <p className="mt-4 max-w-md font-body text-ink/85">{subtitle}</p>}
       {children && <div className="mt-8">{children}</div>}
     </section>
   );

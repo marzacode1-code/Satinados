@@ -55,7 +55,7 @@ export function ProductCard({ product }: { product: Product }) {
         <h3 className="font-display text-xl tracking-wide text-ink">
           {product.name}
         </h3>
-        <p className="mt-1.5 flex-1 font-body text-sm leading-relaxed text-ink/55">
+        <p className="mt-1.5 flex-1 font-body text-sm leading-relaxed text-ink/75">
           {product.tagline}
         </p>
         <div className="mt-4 flex items-center justify-between">
@@ -63,7 +63,7 @@ export function ProductCard({ product }: { product: Product }) {
             {discounted ? (
               <>
                 {formatCOP(effectivePrice(product))}
-                <span className="text-xs font-normal text-ink/40 line-through">
+                <span className="text-xs font-normal text-ink/60 line-through">
                   {formatCOP(product.price)}
                 </span>
               </>

@@ -46,13 +46,13 @@ export function AgeGate() {
         <h2 className="mt-5 font-display text-3xl tracking-wide text-ink">
           ¿Eres mayor de edad?
         </h2>
-        <p className="mt-3 font-body text-sm text-ink/60">
+        <p className="mt-3 font-body text-sm text-ink/80">
           Este sitio es solo para mayores de <strong>18 años</strong>. Al entrar
           confirmas que cumples la edad mínima. Consumo responsable.
         </p>
 
         {denied ? (
-          <p className="mt-6 rounded-xl bg-honey-50 px-4 py-3 font-body text-sm text-ink/70">
+          <p className="mt-6 rounded-xl bg-honey-50 px-4 py-3 font-body text-sm text-ink/85">
             Lo sentimos, debes ser mayor de 18 años para acceder.
           </p>
         ) : (

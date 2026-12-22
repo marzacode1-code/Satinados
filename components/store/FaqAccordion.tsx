@@ -35,7 +35,7 @@ export function FaqAccordion({ items }: { items: QA[] }) {
               }`}
             >
               <div className="overflow-hidden">
-                <p className="font-body text-[15px] leading-relaxed text-ink/70">
+                <p className="font-body text-[15px] leading-relaxed text-ink/85">
                   {it.a}
                 </p>
               </div>

@@ -21,7 +21,7 @@ export default function SeguimientoPage() {
       <h1 className="mt-4 font-display text-4xl tracking-wide text-ink md:text-5xl">
         Sigue tu pedido
       </h1>
-      <p className="mt-4 font-body text-ink/65">
+      <p className="mt-4 font-body font-medium text-ink/85">
         Escribe el número de tu pedido para ver en qué estado va.
       </p>
 
@@ -30,7 +30,7 @@ export default function SeguimientoPage() {
           value={ref}
           onChange={(e) => setRef(e.target.value.trim())}
           placeholder="Número de pedido (ej. SKH-…)"
-          className="flex-1 rounded-full border border-ink/15 bg-white px-5 py-3.5 text-sm text-ink outline-none focus:border-honey-400"
+          className="flex-1 rounded-full border border-ink/15 bg-white px-5 py-3.5 text-sm font-medium text-ink outline-none placeholder:text-ink/55 focus:border-honey-400"
           autoFocus
         />
         <button type="submit" disabled={!ref.trim()} className="btn-honey disabled:opacity-50">
@@ -38,7 +38,7 @@ export default function SeguimientoPage() {
         </button>
       </form>
 
-      <p className="mt-5 font-body text-xs text-ink/45">
+      <p className="mt-5 font-body text-xs text-ink/65">
         El número de pedido te llega en el correo de confirmación de tu compra.
       </p>
     </section>
