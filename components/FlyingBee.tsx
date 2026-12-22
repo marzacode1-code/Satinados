@@ -66,8 +66,8 @@ export function FlyingBee() {
       // esquivar los textos centrados.
       mm.add("(max-width: 767px)", () => {
         build(
-          { left: "58%", top: "18%", rotation: 6, scale: 0.9 },
-          { left: "16%", top: "34%", rotation: -10, scale: 0.5 },
+          { left: "65%", top: "32%", rotation: 6, scale: 0.9 },
+          { left: "16%", top: "38%", rotation: -10, scale: 0.5 },
           { left: "84%", top: "50%", rotation: 10, scale: 0.56 },
           { left: "17%", top: "60%", rotation: -8, scale: 0.52 }
         );
