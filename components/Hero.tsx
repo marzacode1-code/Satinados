@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { Parallax } from "./Parallax";
 import { HoneyDrip } from "./HoneyDrip";
+import { HoneyFall } from "./HoneyFall";
 import { ArrowDownIcon, InstagramIcon } from "./icons";
 import { SITE } from "@/lib/site";
 
@@ -43,6 +44,9 @@ export function Hero() {
 
       {/* miel chorreando desde arriba */}
       <HoneyDrip />
+
+      {/* gotas que caen hasta el fondo del frame con el scroll (solo en el Hero) */}
+      <HoneyFall />
 
       {/* panales flotantes con parallax */}
       <Parallax speed={-0.18} className="absolute -left-10 top-40 w-40 opacity-80 md:w-56">
