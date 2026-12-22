@@ -4,28 +4,29 @@ import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 
 /**
- * Gotas de miel que se desprenden de la banda superior y CAEN hasta el
- * fondo del frame del Hero, atadas al progreso del scroll (parallax).
- * El efecto vive solo dentro de esta sección: el wrapper es inset-0 del
- * Hero y el ScrollTrigger empieza/termina con el propio frame.
+ * Gotas de miel que CAEN SOLAS (en bucle), cada una a distinta velocidad.
+ * No dependen del scroll: la animación es autónoma y vive solo dentro del
+ * frame del Hero. (El movimiento por scroll es la abeja, aparte.)
  */
 
 type Drop = {
   left: string; // posición horizontal
   size: number; // ancho de la gota (px)
   top: number; // dónde arranca (px, bajo la banda)
-  factor: number; // qué tanto cae (1 = hasta el fondo)
-  at: number; // leve desfase en la línea de tiempo (0–0.12)
+  dist: number; // fracción del alto del frame que recorre (0–1)
+  dur: number; // duración de la caída en s (menor = más rápida)
+  delay: number; // desfase inicial para que no caigan a la vez
+  gap: number; // pausa entre una caída y la siguiente
 };
 
 const DROPS: Drop[] = [
-  { left: "9%", size: 20, top: 120, factor: 0.96, at: 0.0 },
-  { left: "21%", size: 13, top: 150, factor: 1.04, at: 0.06 },
-  { left: "34%", size: 24, top: 108, factor: 0.9, at: 0.02 },
-  { left: "47%", size: 15, top: 140, factor: 1.0, at: 0.1 },
-  { left: "61%", size: 22, top: 124, factor: 0.93, at: 0.03 },
-  { left: "74%", size: 14, top: 150, factor: 1.07, at: 0.08 },
-  { left: "88%", size: 19, top: 116, factor: 0.98, at: 0.0 },
+  { left: "9%", size: 20, top: 92, dist: 0.84, dur: 3.2, delay: 0.0, gap: 0.7 },
+  { left: "21%", size: 13, top: 118, dist: 0.9, dur: 2.3, delay: 0.5, gap: 0.5 },
+  { left: "34%", size: 24, top: 82, dist: 0.8, dur: 3.9, delay: 1.1, gap: 0.9 },
+  { left: "47%", size: 15, top: 128, dist: 0.88, dur: 2.7, delay: 0.3, gap: 0.6 },
+  { left: "61%", size: 22, top: 98, dist: 0.82, dur: 3.5, delay: 0.9, gap: 0.8 },
+  { left: "74%", size: 14, top: 124, dist: 0.92, dur: 2.1, delay: 1.5, gap: 0.4 },
+  { left: "88%", size: 19, top: 90, dist: 0.85, dur: 3.0, delay: 0.7, gap: 0.7 },
 ];
 
 export function HoneyFall({ className }: { className?: string }) {
@@ -35,43 +36,37 @@ export function HoneyFall({ className }: { className?: string }) {
     () => {
       if (prefersReducedMotion() || !wrap.current) return;
       const el = wrap.current;
+      const frame = (el.closest("section") as HTMLElement | null) ?? el;
       const drops = gsap.utils.toArray<HTMLElement>(".honey-drop", el);
 
       drops.forEach((drop) => {
-        const factor = parseFloat(drop.dataset.factor || "1");
-        const top = parseFloat(drop.dataset.top || "120");
+        const top = parseFloat(drop.dataset.top || "100");
         const size = parseFloat(drop.dataset.size || "20");
-        const at = parseFloat(drop.dataset.at || "0");
+        const dist = parseFloat(drop.dataset.dist || "0.85");
+        const dur = parseFloat(drop.dataset.dur || "3");
+        const delay = parseFloat(drop.dataset.delay || "0");
+        const gap = parseFloat(drop.dataset.gap || "0.6");
 
-        gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: el,
-              start: "top top",
-              end: "bottom top",
-              scrub: true,
-              invalidateOnRefresh: true,
+        const fall = () => (frame.offsetHeight - top - size * 1.4) * dist;
+
+        // Cae sola, en bucle, con aceleración (gravedad) y se absorbe al final.
+        gsap.fromTo(
+          drop,
+          { y: 0, opacity: 0, scaleY: 0.8 },
+          {
+            keyframes: {
+              y: [0, fall() * 0.22, fall()],
+              opacity: [0, 1, 1, 0],
+              scaleY: [0.8, 1.12, 1.3],
+              easeEach: "none",
             },
-          })
-          // aparece justo al salir de la banda
-          .fromTo(
-            drop,
-            { y: 0, opacity: 0, scaleY: 0.8 },
-            { opacity: 1, duration: 0.12, ease: "none" }
-          )
-          // cae hasta el fondo del frame, estirándose un poco
-          .to(
-            drop,
-            {
-              y: () => (el.offsetHeight - top - size * 1.4) * factor,
-              scaleY: 1.2,
-              ease: "none",
-              duration: 1,
-            },
-            at
-          )
-          // se desvanece al llegar abajo
-          .to(drop, { opacity: 0, duration: 0.16, ease: "none" }, 0.84);
+            duration: dur,
+            delay,
+            repeat: -1,
+            repeatDelay: gap,
+            ease: "none",
+          }
+        );
       });
     },
     { scope: wrap }
@@ -87,10 +82,12 @@ export function HoneyFall({ className }: { className?: string }) {
         <div
           key={i}
           className="honey-drop absolute will-change-transform"
-          data-factor={d.factor}
           data-top={d.top}
           data-size={d.size}
-          data-at={d.at}
+          data-dist={d.dist}
+          data-dur={d.dur}
+          data-delay={d.delay}
+          data-gap={d.gap}
           style={{ left: d.left, top: d.top, width: d.size }}
         >
           <svg
