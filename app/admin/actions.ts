@@ -13,6 +13,20 @@ function str(fd: FormData, key: string) {
   return String(fd.get(key) ?? "").trim();
 }
 
+/**
+ * Convierte un texto en un slug seguro para URL: minúsculas, sin acentos ni
+ * espacios ni símbolos (se reemplazan por guiones). Evita que un slug con
+ * espacios/acentos (p. ej. "terpeno limoneno") rompa la página del producto.
+ */
+function slugify(s: string) {
+  return s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 /** Lee el arreglo de URLs de imágenes (JSON), se queda con máximo 3 válidas. */
 function parseImages(raw: string): string[] {
   if (!raw) return [];
@@ -36,7 +50,7 @@ function parseProduct(fd: FormData) {
   const discountRaw = str(fd, "discount");
   const stockRaw = str(fd, "stock");
   return {
-    slug: str(fd, "slug"),
+    slug: slugify(str(fd, "slug") || str(fd, "name")),
     name: str(fd, "name"),
     category: str(fd, "category"),
     pillar: str(fd, "pillar"),
