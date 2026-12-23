@@ -53,7 +53,7 @@ export async function getActiveProducts(): Promise<Product[]> {
       .select()
       .from(products)
       .where(eq(products.active, true))
-      .orderBy(asc(products.sortOrder));
+      .orderBy(asc(products.sortOrder), asc(products.id));
     return rows.map(toUi);
   } catch {
     return staticProducts;
@@ -67,7 +67,7 @@ export async function getFeaturedProducts(): Promise<Product[]> {
       .select()
       .from(products)
       .where(and(eq(products.active, true), eq(products.featured, true)))
-      .orderBy(asc(products.sortOrder));
+      .orderBy(asc(products.sortOrder), asc(products.id));
     return rows.map(toUi);
   } catch {
     return staticFeatured;
@@ -103,7 +103,7 @@ export async function getRelated(
       .select()
       .from(products)
       .where(and(eq(products.active, true), eq(products.category, category)))
-      .orderBy(asc(products.sortOrder));
+      .orderBy(asc(products.sortOrder), asc(products.id));
     return rows
       .filter((r) => r.slug !== excludeSlug)
       .slice(0, limit)
@@ -198,7 +198,7 @@ export async function buildOrderLines(
 
 export async function getAllProductsAdmin() {
   try {
-    return await db.select().from(products).orderBy(asc(products.sortOrder));
+    return await db.select().from(products).orderBy(asc(products.sortOrder), asc(products.id));
   } catch {
     return [] as Row[];
   }
