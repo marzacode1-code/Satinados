@@ -3,6 +3,7 @@ import { getDashboardStats } from "@/lib/queries";
 import { formatCOP } from "@/lib/products";
 import { SetupButton } from "@/components/admin/SetupButton";
 import { SeedOrdersButton } from "@/components/admin/SeedOrdersButton";
+import { ImportCatalogButton } from "@/components/admin/ImportCatalogButton";
 
 export const dynamic = "force-dynamic";
 
@@ -72,6 +73,7 @@ export default async function AdminDashboard() {
           <div className="mt-4 space-y-3">
             <SetupButton compact />
             <SeedOrdersButton hasOrders={s.totalOrders > 0} />
+            <ImportCatalogButton />
           </div>
         </div>
       )}

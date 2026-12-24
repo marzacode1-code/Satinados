@@ -27,13 +27,13 @@ export type Product = {
 };
 
 export const CATEGORIES = [
-  "Pipas",
-  "Bongs",
-  "Grinders",
-  "Papeles",
-  "Vaporizadores",
-  "CBD",
-  "Accesorios",
+  "Cápsulas / cartuchos",
+  "Vaporizadores de THC listos para usar / disposables",
+  "Baterías para cápsulas",
+  "Dispositivos para extracciones",
+  "Dispositivos herbales",
+  "Extracciones sólidas y semisólidas",
+  "Parafernalia, accesorios y repuestos",
 ] as const;
 
 export const products: Product[] = [
