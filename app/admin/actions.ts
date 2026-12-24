@@ -1,6 +1,6 @@
 "use server";
 
-import { eq } from "drizzle-orm";
+import { and, eq, ne } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
@@ -78,11 +78,39 @@ function revalidateAll() {
   revalidatePath("/");
 }
 
+/**
+ * Devuelve un slug único. Si el slug base ya lo usa OTRO producto, le agrega
+ * un número al final (-2, -3, ...). `excludeId` evita chocar consigo mismo al
+ * editar.
+ */
+async function uniqueSlug(base: string, excludeId?: number): Promise<string> {
+  const root = base || "producto";
+  let slug = root;
+  let n = 1;
+  for (let i = 0; i < 50; i++) {
+    const clash = await db
+      .select({ id: products.id })
+      .from(products)
+      .where(
+        excludeId
+          ? and(eq(products.slug, slug), ne(products.id, excludeId))
+          : eq(products.slug, slug),
+      )
+      .limit(1);
+    if (clash.length === 0) return slug;
+    n += 1;
+    slug = `${root}-${n}`;
+  }
+  return `${root}-${Date.now()}`;
+}
+
 export async function saveProduct(fd: FormData) {
   await requireAdmin();
   const idRaw = str(fd, "id");
   const data = parseProduct(fd);
-  if (!data.slug || !data.name) return;
+  // El slug se genera del nombre si viene vacío; solo el nombre es obligatorio.
+  if (!data.name) return;
+  data.slug = await uniqueSlug(data.slug, idRaw ? Number(idRaw) : undefined);
 
   if (idRaw) {
     await db

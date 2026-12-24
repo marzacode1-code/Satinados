@@ -48,17 +48,9 @@ export function ProductForm({ product }: { product?: ProductData }) {
         <label className="block">
           <Label>Nombre</Label>
           <input name="name" required defaultValue={product?.name} className={inputCls} />
-        </label>
-
-        <label className="block">
-          <Label>Slug (URL)</Label>
-          <input
-            name="slug"
-            required
-            defaultValue={product?.slug}
-            placeholder="pipa-de-vidrio-clasica"
-            className={inputCls}
-          />
+          <span className="mt-1 block text-xs text-bosque/45">
+            La dirección (URL) del producto se genera sola a partir del nombre.
+          </span>
         </label>
 
         <div className="grid gap-5 sm:grid-cols-2">
